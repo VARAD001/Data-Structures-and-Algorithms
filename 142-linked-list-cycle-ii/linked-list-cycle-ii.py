@@ -6,12 +6,17 @@
 
 class Solution:
     def detectCycle(self, head: Optional[ListNode]) -> Optional[ListNode]:
-        current = head
-        seen = set()
-        while current:
-            if current in seen:
-                return current
-            seen.add(current)
-            current = current.next
-        return None
+        fast = slow = head
+        while fast and fast.next:
+            fast = fast.next.next
+            slow = slow.next
+            if slow == fast:
+                break
+        if not fast or not fast.next:
+            return None
+        fast = head
+        while fast != slow:
+            fast = fast.next
+            slow = slow.next
+        return fast
         
