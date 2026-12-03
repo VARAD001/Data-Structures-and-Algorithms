@@ -13,9 +13,9 @@ class Solution:
     def invertTree(self, root: TreeNode | None) -> TreeNode | None:
         if not root:
             return None
+        self._swap(root)
         self.invertTree(root.right)
         self.invertTree(root.left)
-        self._swap(root)
         return root
 
         
