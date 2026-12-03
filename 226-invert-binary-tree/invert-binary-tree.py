@@ -8,12 +8,12 @@ class Solution:
     def invertTree(self, root: TreeNode | None) -> TreeNode | None:
         if not root:
             return None
-        queue = deque([root])
-        while queue:
-            node = queue.popleft()
+        stack = [root]
+        while stack:
+            node = stack.pop()
             node.right, node.left = node.left, node.right
             if node.left:
-                queue.append(node.left)
+                stack.append(node.left)
             if node.right:
-                queue.append(node.right)
+                stack.append(node.right)
         return root
