@@ -5,17 +5,15 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def _swap(self, node):
-        temp = node.left
-        node.left = node.right
-        node.right = temp
-
     def invertTree(self, root: TreeNode | None) -> TreeNode | None:
         if not root:
             return None
-        self._swap(root)
-        self.invertTree(root.right)
-        self.invertTree(root.left)
+        queue = deque([root])
+        while queue:
+            node = queue.popleft()
+            node.right, node.left = node.left, node.right
+            if node.left:
+                queue.append(node.left)
+            if node.right:
+                queue.append(node.right)
         return root
-
-        
