@@ -8,4 +8,15 @@ class Solution:
     def maxDepth(self, root: TreeNode | None) -> int:
         if not root:
             return 0
-        return(max(1+self.maxDepth(root.right), 1 + self.maxDepth(root.left)))
+        res = 0
+        queue = deque([root])
+        current = root
+        while queue:
+            for i in range(len(queue)):
+                node = queue.popleft()
+                if node.left:
+                    queue.append(node.left)
+                if node.right:
+                    queue.append(node.right)
+            res += 1
+        return res
