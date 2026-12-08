@@ -6,12 +6,26 @@
 #         self.right = right
 class Solution:
     def isBalanced(self, root: TreeNode | None) -> bool:
-        def dfs(node):
-            if not node:
-                return [True, 0]
-            left = dfs(node.left)
-            right = dfs(node.right)
-            return [left[0] and right[0] and abs(left[1] - right[1]) <= 1, 1 + max(left[1], right[1])]
-        return dfs(root)[0]
-        
+        stack = []
+        node = root
+        last = None
+        depths = {}
+        while stack or node:
+            if node:
+                stack.append(node)
+                node = node.left
+            else:
+                node = stack[-1]
+                if not node.right or last == node.right:
+                    stack.pop()
+                    left = depths.get(node.left, 0)
+                    right = depths.get(node.right, 0)
+                    if abs(left - right) > 1:
+                        return False
+                    depths[node] = 1 + max(left, right)
+                    last = node
+                    node = None
+                else:
+                    node = node.right
+        return True
         
