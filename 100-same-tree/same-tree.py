@@ -6,9 +6,16 @@
 #         self.right = right
 class Solution:
     def isSameTree(self, p: TreeNode | None, q: TreeNode | None) -> bool:
-        if not p and not q :
-            return True
-        if p and not q or q and not p or p.val != q.val:
-            return False
-        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)
+        stack = [(p,q)]
+        while stack:
+            one, two = stack.pop()
+            if not one and not two:
+                continue
+            if not one or not two or one.val != two.val:
+                return False
+            stack.append((one.right, two.right))
+            stack.append((one.left, two.left))
+        return True
+
+            
         
