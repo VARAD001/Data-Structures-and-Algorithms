@@ -12,13 +12,8 @@ class Solution:
             return False
         return self.sameTree(p.left, q.left) and self. sameTree(p.right, q.right)
     def isSubtree(self, root: TreeNode | None, subRoot: TreeNode | None) -> bool:
-        stack = [root]
-        while stack:
-            node = stack.pop()
-            if self.sameTree(node, subRoot):
-                return True
-            if node.right:
-                stack.append(node.right)
-            if node.left:
-                stack.append(node.left)
-        return False
+        if not root:
+            return False
+        if self.sameTree(root, subRoot):
+            return True
+        return self.isSubtree(root.left, subRoot) or self.isSubtree(root.right, subRoot)
