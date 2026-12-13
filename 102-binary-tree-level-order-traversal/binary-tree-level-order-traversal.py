@@ -6,17 +6,22 @@
 #         self.right = right
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        if not root:
+            return []
         res = []
-        
-        def dfs(node, depth):
-            if not node:
-                return None
-            if len(res) == depth:
-                res.append([])
-            res[depth].append(node.val)
-            dfs(node.left, depth + 1)
-            dfs(node.right, depth + 1)
-        dfs(root, 0)
+        q = deque([root])
+        while q:
+            qlen = len(q)
+            current = []
+            for i in range(qlen):
+                node = q.popleft()
+                current.append(node.val)
+                if node.left:
+                    q.append(node.left)
+                if node.right:
+                    q.append(node.right)
+            res.append(current)
         return res
+
                 
         
