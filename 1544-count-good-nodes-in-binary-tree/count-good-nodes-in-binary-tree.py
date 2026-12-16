@@ -7,15 +7,13 @@
 class Solution:
     def goodNodes(self, root: TreeNode) -> int:
         res = 0
-        def dfs(node, lar):
-            nonlocal res
-            if not node: 
-                return None
-            if node.val >= lar:
+        q = deque([(root, -float('inf'))])
+        while q:
+            node, max_val = q.popleft()
+            if node.val >= max_val:
                 res += 1
-            dfs(node.left, max(lar, node.val))
-            dfs(node.right, max(lar, node.val))
-        dfs(root, root.val)
+            if node.left:
+                q.append((node.left, max(node.val, max_val)))
+            if node.right:
+                q.append((node.right, max(node.val, max_val)))
         return res
-
-        
