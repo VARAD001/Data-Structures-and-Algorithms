@@ -6,15 +6,10 @@
 #         self.right = right
 class Solution:
     def isValidBST(self, root: TreeNode | None) -> bool:
-        if not root:
-            return root
-        q = deque([(root, -float('inf'), float('inf'))])
-        while q:
-            node, left, right = q.popleft()
-            if not (left < node.val < right):
+        def dfs(root, left, right):
+            if not root:
+                return True
+            if not (left < root.val < right):
                 return False
-            if node.left:
-                q.append((node.left, left, node.val))
-            if node.right:
-                q.append((node.right, node.val, right))
-        return True
+            return dfs(root.left, left, root.val) and dfs(root.right, root.val, right)
+        return dfs(root, -float('inf'), float('inf'))
