@@ -6,21 +6,17 @@
 #         self.right = right
 class Solution:
     def kthSmallest(self, root: TreeNode | None, k: int) -> int:
-        n = k
-        res = root.val
-        def dfs(root):
-            nonlocal n, res
+        def dfs(root, k):
             if not root:
-                return 
-            dfs(root.left)
-            if n == 0:
-                return
-            n -= 1
-            if n == 0:
-                res = root.val
-                return
-            dfs(root.right)
-        dfs(root)
-        return res
+                return [-1, k]
+            left = dfs(root.left, k)
+            left, k = left[0], left[1]
+            if k == 0:
+                return [left, k]
+            k -= 1
+            if k == 0:
+                return [root.val, k]
+            return dfs(root.right, k)
+        return dfs(root, k)[0]
         
         
