@@ -13,30 +13,41 @@ class Codec:
         :type root: TreeNode
         :rtype: str
         """
+        if not root:
+            return "N"
         res = []
-        def dfs(root):
-            if not root:
+        q = deque([root])
+        while q:
+            node = q.popleft()
+            if not node:
                 res.append("N")
-                return None
-            res.append(str(root.val))
-            dfs(root.left)
-            dfs(root.right)
-        dfs(root)
+            else:
+                res.append(str(node.val))
+                q.append(node.left)
+                q.append(node.right)
         return ",".join(res)
+            
+
 
     def deserialize(self, data):
         vals = data.split(",")
-        self.i = 0
-        def dfs():
-            if vals[self.i] == "N":
-                self.i += 1
-                return None
-            node = TreeNode(vals[self.i])
-            self.i += 1
-            node.left = dfs()
-            node.right = dfs()
-            return node
-        return dfs()
+        if vals[0] == "N":
+            return None
+        root = TreeNode(int(vals[0]))
+        q = deque([root])
+        i = 1
+        while q:
+            node = q.popleft()
+            if vals[i] != "N":
+                node.left = TreeNode(int(vals[i]))
+                q.append(node.left)
+            i += 1
+            if vals[i] != "N":
+                node.right = TreeNode(int(vals[i]))
+                q.append(node.right)
+            i += 1
+        return root
+
 
 # Your Codec object will be instantiated and called as such:
 # ser = Codec()
