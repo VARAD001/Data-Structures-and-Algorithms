@@ -6,24 +6,22 @@
 #         self.right = right
 class Solution:
     def maxLevelSum(self, root: TreeNode | None) -> int:
-        maxi = -float('inf')
-        q = deque([root])
-        level = 1
-        res = 1
-        while q:
-            summ = 0
-            for i in range(len(q)):
-                node = q.popleft()
-                summ += node.val
-                print
-                if node.left:
-                    q.append(node.left)
-                if node.right:
-                    q.append(node.right)
-            if summ > maxi:
-                res = level
-                maxi = summ
-            level += 1
-        return res
+        level_sum = []
+        def dfs(root, level):
+            if not root:
+                return None
+            if level >= len(level_sum):
+                level_sum.append(0)
+            level_sum[level] += root.val
+            dfs(root.left, level + 1)
+            dfs(root.right, level + 1)
+        dfs(root, 0)
+        res = 0
+        maxi = level_sum[0]
+        for i in range(1, len(level_sum)):
+            if level_sum[i] > maxi:
+                res = i
+                maxi = level_sum[i]
+        return res + 1 
 
         
