@@ -6,7 +6,7 @@
 #         self.right = right
 class Solution:
     def averageOfSubtree(self, root: TreeNode) -> int:
-        res = 0
+        self.res = 0
         def dfs(root):
             if not root:
                 return (0, 0)
@@ -15,8 +15,7 @@ class Solution:
             s = ls + rs + root.val
             c = lc + rc + 1
             if s//c == root.val:
-                nonlocal res
-                res += 1
+                self.res += 1
             return (s, c)
         dfs(root)
-        return res
+        return self.res
