@@ -6,16 +6,26 @@
 #         self.right = right
 class Solution:
     def averageOfSubtree(self, root: TreeNode) -> int:
-        self.res = 0
-        def dfs(root):
-            if not root:
-                return (0, 0)
-            ls, lc = dfs(root.left)
-            rs, rc = dfs(root.right)
-            s = ls + rs + root.val
-            c = lc + rc + 1
-            if s//c == root.val:
-                self.res += 1
-            return (s, c)
-        dfs(root)
-        return self.res
+        stack = [(root, False)]
+        stats = {}
+        res = 0
+        while stack:
+            node, visited = stack.pop()
+            if not node:
+                continue
+            if not visited:
+                stack.append((node, True))
+                stack.append((node.right, False))
+                stack.append((node.left, False))
+            else:
+                ls, lc = stats.get(node.left, (0, 0))
+                rs, rc = stats.get(node.right, (0, 0))
+                total_sum = ls + rs + node.val
+                total_count = lc + rc + 1
+                stats[node] = (total_sum, total_count)
+                if total_sum//total_count == node.val:
+                    res += 1
+        return res
+
+
+
