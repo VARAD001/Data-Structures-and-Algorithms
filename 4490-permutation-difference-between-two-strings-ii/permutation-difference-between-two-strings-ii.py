@@ -1,10 +1,12 @@
 class Solution:
     def findPermutationDifference(self, s: str, t: str) -> int:
-        indices = defaultdict(deque)
+        indices = {}
         for i, c in enumerate(s):
-            indices[c].append(i)
+            indices.setdefault(c, []).append(i)
         res = 0
+        seen = {}
         for j, c in enumerate(t):
-            i = indices[c].popleft()
-            res += abs(i-j)
+            k = seen.get(c, 0)
+            res += abs(indices[c][k] - j)
+            seen[c] = k + 1
         return res
