@@ -19,7 +19,6 @@ class Solution:
             if hasApple[i]:
                 node = i
                 while node not in seen:
-                    # print(node)
                     res += 1
                     seen.add(node)
                     node = parent[node]
