@@ -1,18 +1,18 @@
 class Solution:
     def isValid(self, s: str) -> bool:
         stack = []
-        for i in range(len(s)):
-            if s[i] in ["(","{","["]:
-                stack.append(s[i])
+        comp = {
+            ")":"(",
+            "]":"[",
+            "}":"{"
+        }
+        for i in s:
+            if i in "([{":
+                stack.append(i)
             else:
-                if not stack :
+                if stack and stack[-1] == comp[i]:
+                    stack.pop()
+                else:
                     return False
-                top = stack.pop()
-                if s[i] == ")" and top != "(":
-                    return False
-                if s[i] == "]" and top != "[":
-                    return False
-                if s[i] == "}" and top != "{":
-                    return False
-        return len(stack) == 0
-
+        return not stack            
+            
